@@ -12,7 +12,7 @@
 	}
 </script>
 
-<nav class="hidden bg-header-bg desktop:block" aria-label="Main navigation">
+<nav class="hidden bg-header-bg wide:block" aria-label="Main navigation">
 	<div class="container">
 		<ul class="flex list-none gap-6 py-2">
 			{#each categories as cat (cat.id)}

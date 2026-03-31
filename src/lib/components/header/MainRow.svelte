@@ -18,11 +18,11 @@
 
 <div class="border-b border-border bg-header-main">
 	<div
-		class="container flex h-16 items-center gap-2 desktop:grid desktop:grid-cols-[160px_1fr_160px] desktop:gap-4"
+		class="container flex h-16 items-center gap-2 wide:grid wide:grid-cols-[160px_1fr_160px] wide:gap-4"
 	>
 		<!-- Hamburger (mobile) -->
 		<button
-			class="flex h-10 w-10 shrink-0 items-center justify-center text-xl text-text transition-colors duration-150 hover:text-accent desktop:hidden"
+			class="flex h-10 w-10 shrink-0 items-center justify-center text-xl text-text transition-colors duration-150 hover:text-accent wide:hidden"
 			type="button"
 			aria-label="Open menu"
 			aria-expanded={drawerOpen}
@@ -34,7 +34,7 @@
 		<!-- Logo -->
 		<a
 			href={resolve('/')}
-			class="mr-auto shrink-0 text-xl font-bold text-primary transition-opacity duration-150 hover:opacity-80 desktop:mr-0"
+			class="mr-auto shrink-0 text-xl font-bold text-primary transition-opacity duration-150 hover:opacity-80 wide:mr-0"
 			aria-label="Go to homepage"
 		>
 			Logo
@@ -42,7 +42,7 @@
 
 		<!-- Desktop search -->
 		<form
-			class="mx-auto hidden h-11 w-full max-w-120 items-center rounded-full border border-border bg-white px-4 transition-colors duration-150 focus-within:border-accent desktop:flex"
+			class="mx-auto hidden h-11 w-full max-w-120 items-center rounded-full border border-border bg-white px-4 transition-colors duration-150 focus-within:border-accent wide:flex"
 			role="search"
 			action={resolve('/search/')}
 			method="get"
@@ -65,10 +65,10 @@
 		</form>
 
 		<!-- Actions -->
-		<div class="flex shrink-0 items-center gap-2 desktop:justify-end">
+		<div class="flex shrink-0 items-center gap-2 wide:justify-end">
 			<!-- Search toggle (mobile) -->
 			<button
-				class="flex h-10 w-10 items-center justify-center text-xl text-text transition-colors duration-150 hover:text-accent desktop:hidden"
+				class="flex h-10 w-10 items-center justify-center text-xl text-text transition-colors duration-150 hover:text-accent wide:hidden"
 				type="button"
 				aria-label="Search"
 				aria-expanded={searchExpanded}

@@ -90,7 +90,12 @@
 	/* Breakpoints
 	   Custom breakpoint matching container max-width for desktop layout.
 	   Used by: header/MainRow (grid switch), header/TopBar, header/CategoryNav */
-	--breakpoint-desktop: 1200px;
+	/* Breakpoints (matching legacy: 640px / 960px / 1200px)
+	   Mobile: < 640px | Tablet: 640–959px | Desktop: ≥ 960px | Wide: ≥ 1200px
+	   Used via: `tablet:`, `desktop:`, `wide:` prefixes */
+	--breakpoint-tablet: 640px;
+	--breakpoint-desktop: 960px;
+	--breakpoint-wide: 1200px;
 
 	/* Layout
 	   Max content width. Used by the `.container` utility below. */

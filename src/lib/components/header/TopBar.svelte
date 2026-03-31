@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 </script>
 
-<div class="hidden border-b border-border bg-header-bg desktop:block">
+<div class="hidden border-b border-border bg-header-bg wide:block">
 	<div class="container flex h-9 items-center justify-end">
 		<nav class="flex items-center" aria-label="Utility navigation">
 			<a
