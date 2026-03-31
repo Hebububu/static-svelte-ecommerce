@@ -12,9 +12,10 @@
 	}
 </script>
 
-<nav class="hidden bg-header-bg wide:block" aria-label="Main navigation">
+<!-- Desktop (960px~): single row, scrollable. Wide (1200px+): full nav with dropdowns -->
+<nav class="hidden bg-header-bg desktop:block" aria-label="Main navigation">
 	<div class="container">
-		<ul class="flex list-none gap-6 py-2">
+		<ul class="flex list-none gap-6 overflow-x-auto py-2 wide:overflow-x-visible">
 			{#each categories as cat (cat.id)}
 				<li class="group relative">
 					<a
@@ -25,14 +26,14 @@
 						{cat.name}
 						{#if cat.children?.length}
 							<i
-								class="ph ph-caret-down inline-flex text-xs transition-transform duration-150 group-hover:rotate-180"
+								class="ph ph-caret-down hidden text-xs transition-transform duration-150 group-hover:rotate-180 wide:inline-flex"
 								aria-hidden="true"
 							></i>
 						{/if}
 					</a>
 					{#if cat.children?.length}
 						<div
-							class="absolute top-full left-0 z-100 hidden min-w-40 rounded-base border border-border bg-background py-2 shadow-base group-focus-within:block group-hover:block"
+							class="absolute top-full left-0 z-100 hidden min-w-40 rounded-base border border-border bg-background py-2 shadow-base wide:group-focus-within:block wide:group-hover:block"
 						>
 							{#each cat.children as child (child.id)}
 								<a
@@ -64,12 +65,12 @@
 				>
 					Board
 					<i
-						class="ph ph-caret-down inline-flex text-xs transition-transform duration-150 group-hover:rotate-180"
+						class="ph ph-caret-down hidden text-xs transition-transform duration-150 group-hover:rotate-180 wide:inline-flex"
 						aria-hidden="true"
 					></i>
 				</a>
 				<div
-					class="absolute top-full left-0 z-100 hidden min-w-40 rounded-base border border-border bg-background py-2 shadow-base group-focus-within:block group-hover:block"
+					class="absolute top-full left-0 z-100 hidden min-w-40 rounded-base border border-border bg-background py-2 shadow-base wide:group-focus-within:block wide:group-hover:block"
 				>
 					<a
 						href={resolve('/board/notices/')}
@@ -96,3 +97,13 @@
 		</ul>
 	</div>
 </nav>
+
+<style>
+	/* Hide scrollbar for clean single-row look on tablet */
+	ul {
+		scrollbar-width: none;
+	}
+	ul::-webkit-scrollbar {
+		display: none;
+	}
+</style>
