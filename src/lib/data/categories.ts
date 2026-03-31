@@ -2,13 +2,13 @@ import type { Category } from '$lib/types';
 
 export const categories: Category[] = [
 	{
-		id: 'phones',
-		name: 'Phones',
-		slug: 'phones',
+		id: 'smartphones',
+		name: 'Smartphones',
+		slug: 'smartphones',
 		children: [
-			{ id: 'phones-apple', name: 'Apple', slug: 'apple' },
-			{ id: 'phones-samsung', name: 'Samsung', slug: 'samsung' },
-			{ id: 'phones-google', name: 'Google', slug: 'google' }
+			{ id: 'smartphones-iphone', name: 'iPhone', slug: 'iphone' },
+			{ id: 'smartphones-galaxy', name: 'Galaxy', slug: 'galaxy' },
+			{ id: 'smartphones-pixel', name: 'Pixel', slug: 'pixel' }
 		]
 	},
 	{
@@ -21,13 +21,13 @@ export const categories: Category[] = [
 		]
 	},
 	{
-		id: 'accessories',
-		name: 'Accessories',
-		slug: 'accessories',
+		id: 'laptops',
+		name: 'Laptops',
+		slug: 'laptops',
 		children: [
-			{ id: 'acc-cases', name: 'Cases', slug: 'cases' },
-			{ id: 'acc-audio', name: 'Audio', slug: 'audio' },
-			{ id: 'acc-chargers', name: 'Chargers', slug: 'chargers' }
+			{ id: 'laptops-macbook', name: 'MacBook', slug: 'macbook' },
+			{ id: 'laptops-galaxy-book', name: 'Galaxy Book', slug: 'galaxy-book' },
+			{ id: 'laptops-surface', name: 'Surface', slug: 'surface' }
 		]
 	},
 	{
@@ -35,8 +35,30 @@ export const categories: Category[] = [
 		name: 'Wearables',
 		slug: 'wearables',
 		children: [
-			{ id: 'wear-watch', name: 'Smartwatches', slug: 'smartwatch' },
-			{ id: 'wear-band', name: 'Smart Bands', slug: 'smartband' }
+			{ id: 'wearables-apple-watch', name: 'Apple Watch', slug: 'apple-watch' },
+			{ id: 'wearables-galaxy-watch', name: 'Galaxy Watch', slug: 'galaxy-watch' },
+			{ id: 'wearables-airpods', name: 'AirPods', slug: 'airpods' }
+		]
+	},
+	{
+		id: 'accessories',
+		name: 'Accessories',
+		slug: 'accessories',
+		children: [
+			{ id: 'acc-cases', name: 'Cases', slug: 'cases' },
+			{ id: 'acc-chargers', name: 'Chargers', slug: 'chargers' },
+			{ id: 'acc-cables', name: 'Cables', slug: 'cables' },
+			{ id: 'acc-screen-protectors', name: 'Screen Protectors', slug: 'screen-protectors' }
+		]
+	},
+	{
+		id: 'audio',
+		name: 'Audio',
+		slug: 'audio',
+		children: [
+			{ id: 'audio-headphones', name: 'Headphones', slug: 'headphones' },
+			{ id: 'audio-speakers', name: 'Speakers', slug: 'speakers' },
+			{ id: 'audio-earbuds', name: 'Earbuds', slug: 'earbuds' }
 		]
 	}
 ];

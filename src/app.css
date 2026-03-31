@@ -1,7 +1,16 @@
 @import 'tailwindcss';
+@source ".";
+
+/* ==========================================================================
+   Design Tokens (@theme)
+   Consumed by Tailwind utility classes across all components.
+   e.g. `bg-primary`, `text-text-muted`, `rounded-base`, `shadow-lg`
+   ========================================================================== */
 
 @theme {
-	/* Colors */
+	/* Colors
+	   Used globally via: `bg-*`, `text-*`, `border-*`
+	   Defined to match the original design system (legacy/src/css/global.css). */
 	--color-primary: #333333;
 	--color-secondary: #666666;
 	--color-accent: #0066cc;
@@ -12,8 +21,13 @@
 	--color-text-muted: #888888;
 	--color-error: #cc0000;
 	--color-success: #007700;
+	--color-header-bg: #f9f8f6;
+	--color-banner-bg: #1a1a1a;
+	--color-separator: #cccccc;
 
-	/* Typography */
+	/* Typography
+	   Base font stack and size scale.
+	   Used via: `text-sm`, `text-xs`, `text-xl`, `font-sans` */
 	--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	--font-size-xs: 0.75rem;
 	--font-size-sm: 0.875rem;
@@ -23,7 +37,9 @@
 	--font-size-2xl: 1.5rem;
 	--font-size-3xl: 1.875rem;
 
-	/* Spacing */
+	/* Spacing
+	   Used via: `p-4`, `gap-2`, `m-8`, etc.
+	   Matches the 4px base grid from the original design system. */
 	--spacing-1: 0.25rem;
 	--spacing-2: 0.5rem;
 	--spacing-3: 0.75rem;
@@ -35,18 +51,22 @@
 	--spacing-12: 3rem;
 	--spacing-16: 4rem;
 
-	/* Border Radius */
+	/* Border Radius
+	   Used via: `rounded-sm`, `rounded-base`, `rounded-lg`, `rounded-full` */
 	--radius-sm: 4px;
 	--radius-base: 8px;
 	--radius-lg: 12px;
 	--radius-full: 9999px;
 
-	/* Shadows */
+	/* Shadows
+	   Used via: `shadow-sm`, `shadow-base`, `shadow-lg` */
 	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
 	--shadow-base: 0 2px 8px rgba(0, 0, 0, 0.1);
 	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
 
-	/* Z-index */
+	/* Z-index layers
+	   Used via: `z-100`, `z-200`, etc.
+	   Also referenced directly as `var(--z-*)` in scoped <style> blocks. */
 	--z-base: 0;
 	--z-dropdown: 100;
 	--z-sticky: 200;
@@ -54,79 +74,145 @@
 	--z-modal: 400;
 	--z-toast: 500;
 
-	/* Transitions */
+	/* Animations
+	   Used by: header/PromoBanner.svelte — rotating promo text banner.
+	   Applied via: `animate-banner-scroll` */
+	--animate-banner-scroll: banner-scroll 13.6s infinite;
+
+	/* Transitions
+	   Used in scoped <style> blocks (footer, product card, etc.)
+	   where Tailwind `duration-*` isn't sufficient. */
 	--transition-fast: 150ms ease;
 	--transition-base: 250ms ease;
 	--transition-slow: 400ms ease;
 
-	/* Layout */
+	/* Breakpoints
+	   Custom breakpoint matching container max-width for desktop layout.
+	   Used by: header/MainRow (grid switch), header/TopBar, header/CategoryNav */
+	--breakpoint-desktop: 1200px;
+
+	/* Layout
+	   Max content width. Used by the `.container` utility below. */
 	--container-max: 1200px;
 }
 
-/* Container */
-.container {
-	width: 100%;
-	max-width: var(--container-max);
-	margin-inline: auto;
-	padding-inline: var(--spacing-4);
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+/* header/PromoBanner.svelte — vertical scroll animation for 4 promo slides.
+   Each slide occupies 25% of the track height (160px total).
+   Cycle: 13.6s = ~3.4s per slide. */
+@keyframes banner-scroll {
+	0%,
+	22% {
+		transform: translateY(0);
+	}
+	25%,
+	47% {
+		transform: translateY(-25%);
+	}
+	50%,
+	72% {
+		transform: translateY(-50%);
+	}
+	75%,
+	97% {
+		transform: translateY(-75%);
+	}
+	100% {
+		transform: translateY(0);
+	}
 }
 
-/* Base resets */
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
+/* ==========================================================================
+   Layout Utilities
+   ========================================================================== */
+
+/* Centered content container with max-width and horizontal padding.
+   Used by: Header (TopBar, MainRow, CategoryNav), Footer, page sections.
+   Replaces the original `.container` from legacy/src/css/global.css.
+   In @layer base so Tailwind utilities can override individual properties. */
+@layer base {
+	.container {
+		width: 100%;
+		max-width: var(--container-max);
+		margin-inline: auto;
+		padding-inline: var(--spacing-4);
+	}
 }
 
-body {
-	font-family: var(--font-sans);
-	font-size: var(--font-size-base);
-	color: var(--color-text);
-	background-color: var(--color-background);
-	line-height: 1.5;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+/* ==========================================================================
+   Base Resets (@layer base)
+   Wrapped in @layer base so Tailwind utilities (@layer utilities) win in
+   the cascade. Without this, `* { margin: 0 }` overrides `ml-auto`, etc.
+   Ported from the original design system (legacy/src/css/global.css).
+   ========================================================================== */
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		font-size: var(--font-size-base);
+		color: var(--color-text);
+		background-color: var(--color-background);
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	/* Prevent media elements from overflowing their containers. */
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	/* Inherit font settings so form elements match body text. */
+	input,
+	button,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	/* Strip default link styles. Color and underline handled per-component. */
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Strip list bullets. Semantic lists styled per-component. */
+	ul,
+	ol {
+		list-style: none;
+	}
+
+	/* Strip default button chrome. Styled per-component. */
+	button {
+		cursor: pointer;
+		background: none;
+		border: none;
+	}
+
+	/* Consistent focus ring for keyboard navigation (WCAG 2.1 AA). */
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
 }
 
-img,
-picture,
-video,
-canvas,
-svg {
-	display: block;
-	max-width: 100%;
-}
-
-input,
-button,
-textarea,
-select {
-	font: inherit;
-}
-
-a {
-	color: inherit;
-	text-decoration: none;
-}
-
-ul,
-ol {
-	list-style: none;
-}
-
-button {
-	cursor: pointer;
-	background: none;
-	border: none;
-}
-
-:focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 2px;
-}
-
+/* Respect user preference for reduced motion (outside @layer — must always win). */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
