@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { cart } from '$lib/stores/cart.svelte';
+	import { slide } from 'svelte/transition';
 
 	let {
 		drawerOpen = false,
@@ -15,7 +16,7 @@
 	} = $props();
 </script>
 
-<div>
+<div class="border-b border-border bg-header-main">
 	<div
 		class="container flex h-16 items-center gap-2 desktop:grid desktop:grid-cols-[160px_1fr_160px] desktop:gap-4"
 	>
@@ -41,7 +42,7 @@
 
 		<!-- Desktop search -->
 		<form
-			class="mx-auto hidden h-11 w-full max-w-120 items-center rounded-full border border-border px-4 transition-colors duration-150 focus-within:border-accent desktop:flex"
+			class="mx-auto hidden h-11 w-full max-w-120 items-center rounded-full border border-border bg-white px-4 transition-colors duration-150 focus-within:border-accent desktop:flex"
 			role="search"
 			action={resolve('/search/')}
 			method="get"
@@ -106,7 +107,7 @@
 
 	<!-- Expandable search (mobile) -->
 	{#if searchExpanded}
-		<div class="border-t border-border py-3">
+		<div class="border-t border-border py-3" transition:slide={{ duration: 200 }}>
 			<form
 				class="container flex items-center gap-3"
 				role="search"
@@ -127,6 +128,14 @@
 					aria-label="Submit search"
 				>
 					<i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+				</button>
+				<button
+					class="flex shrink-0 items-center justify-center text-lg text-text-muted transition-colors duration-150 hover:text-accent"
+					type="button"
+					aria-label="Close search"
+					onclick={onToggleSearch}
+				>
+					<i class="ph ph-x" aria-hidden="true"></i>
 				</button>
 			</form>
 		</div>

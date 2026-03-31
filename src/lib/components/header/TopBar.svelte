@@ -11,14 +11,21 @@
 			>
 				Sign in
 			</a>
-			<span class="px-3 text-separator" aria-hidden="true">|</span>
+			<span class="px-1 text-separator" aria-hidden="true">|</span>
 			<a
 				href={resolve('/my/orders/')}
 				class="px-3 text-xs text-text-muted transition-colors duration-150 hover:text-accent"
 			>
 				Orders
 			</a>
-			<span class="px-3 text-separator" aria-hidden="true">|</span>
+			<span class="px-1 text-separator" aria-hidden="true">|</span>
+			<a
+				href={resolve('/my/')}
+				class="px-3 text-xs text-text-muted transition-colors duration-150 hover:text-accent"
+			>
+				My Page
+			</a>
+			<span class="px-1 text-separator" aria-hidden="true">|</span>
 			<a
 				href={resolve('/my/')}
 				class="px-3 text-xs text-text-muted transition-colors duration-150 hover:text-accent"

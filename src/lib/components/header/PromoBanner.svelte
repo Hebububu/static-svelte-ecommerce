@@ -8,16 +8,14 @@
 </script>
 
 <div
-	class="h-10 overflow-hidden bg-banner-bg text-white"
+	class="banner h-10 overflow-hidden bg-banner-bg text-white"
 	role="region"
 	aria-label="Promotions"
 >
-	<!-- Screen reader: announce first promo only -->
 	<p class="sr-only">{slides[0]}</p>
 
-	<!-- Visual: rotating slides, hidden from screen reader to avoid noise -->
 	<div
-		class="h-40 animate-banner-scroll will-change-transform motion-reduce:animate-none motion-reduce:will-change-auto"
+		class="track h-40 animate-banner-scroll will-change-transform motion-reduce:animate-none motion-reduce:will-change-auto"
 		aria-hidden="true"
 	>
 		{#each slides as text (text)}
@@ -27,3 +25,11 @@
 		{/each}
 	</div>
 </div>
+
+<style>
+	/* WCAG 2.2.2: Pause auto-rotating content on hover/focus */
+	.banner:hover .track,
+	.banner:focus-within .track {
+		animation-play-state: paused;
+	}
+</style>

@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { categories } from '$lib/data/categories';
 	import { onMount } from 'svelte';
-	import { fly } from 'svelte/transition';
+	import { fly, fade } from 'svelte/transition';
 
 	let {
 		openCategory = null,
@@ -59,7 +59,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="fixed inset-0 z-400" aria-hidden="false">
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<div class="absolute inset-0 bg-black/40" onclick={onClose} transition:fly={{ duration: 0 }}></div>
+	<div class="absolute inset-0 bg-black/40" onclick={onClose} transition:fade={{ duration: 200 }}></div>
 	<div
 		class="absolute top-0 bottom-0 left-0 flex w-75 max-w-[85vw] flex-col overflow-y-auto bg-header-bg"
 		role="dialog"
